@@ -1,54 +1,71 @@
-// Импорт словарей и метаданных из соседнего модуля.
-// Работает благодаря <script type="module" src="script.js"> в index.html.
 import { translations, META } from './translations.js';
 
-// ==== Состояние ====
 let currentLang = localStorage.getItem('lang') || 'ru';
+if (!translations[currentLang]) currentLang = 'ru';
 
-// ==== Применение языка ====
 function setLang(lang) {
   currentLang = lang;
   document.documentElement.lang = lang;
 
-  // Тексты
   document.querySelectorAll('[data-i18n]').forEach(el => {
-    const key = el.dataset.i18n;
-    const text = translations[lang]?.[key];
+    const text = translations[lang]?.[el.dataset.i18n];
     if (text !== undefined) el.textContent = text;
   });
 
-  // Placeholder-ы (на будущее, если появятся формы)
   document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-    const key = el.dataset.i18nPlaceholder;
-    const text = translations[lang]?.[key];
+    const text = translations[lang]?.[el.dataset.i18nPlaceholder];
     if (text !== undefined) el.placeholder = text;
   });
 
-  // <title> и кнопка
   document.title = META[lang].title;
+
   const toggle = document.getElementById('langToggle');
   if (toggle) toggle.textContent = META[lang].toggle;
 
   localStorage.setItem('lang', lang);
 }
 
-// ==== Инициализация ====
+function applyTheme(theme) {
+  document.documentElement.setAttribute('data-theme', theme);
+
+  const btn = document.getElementById('themeToggle');
+  if (btn) {
+    btn.textContent = theme === 'dark' ? '☀' : '☾';
+    const label = theme === 'dark' ? 'Switch to light theme' : 'Switch to dark theme';
+    btn.setAttribute('aria-label', label);
+    btn.title = label;
+  }
+
+  localStorage.setItem('theme', theme);
+}
+
+function toggleTheme() {
+  const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+  applyTheme(current === 'dark' ? 'light' : 'dark');
+}
+
 function init() {
-  // Год в футере
   const yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  // Переключатель
-  const toggle = document.getElementById('langToggle');
-  if (toggle) {
-    toggle.addEventListener('click', () => {
+  const langToggle = document.getElementById('langToggle');
+  if (langToggle) {
+    langToggle.addEventListener('click', () => {
       setLang(currentLang === 'ru' ? 'en' : 'ru');
     });
   }
 
-  // Первичная установка
+  const themeToggle = document.getElementById('themeToggle');
+  if (themeToggle) {
+    themeToggle.addEventListener('click', toggleTheme);
+  }
+
+  // Если тема не сохранена — берём системную
+  const storedTheme = localStorage.getItem('theme');
+  const initialTheme = storedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  applyTheme(initialTheme);
+
   setLang(currentLang);
 }
 
-// Запуск после загрузки DOM (скрипт модульный = defer по умолчанию)
 init();

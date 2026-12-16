@@ -1,7 +1,4 @@
-// Всё в одном файле — без import/export.
-// Работает через file://, на GitHub Pages, где угодно.
-
-const translations = {
+export const translations = {
   ru: {
     'nav.about': 'О себе',
     'nav.pet': 'Pet-проекты',
@@ -61,47 +58,7 @@ const translations = {
   }
 };
 
-const META = {
+export const META = {
   ru: { title: 'Егор Гаргин — Data / AI Engineer', toggle: 'EN' },
   en: { title: 'Egor Gargin — Data / AI Engineer', toggle: 'RU' }
 };
-
-let currentLang = localStorage.getItem('lang') || 'ru';
-
-function setLang(lang) {
-  currentLang = lang;
-  document.documentElement.lang = lang;
-
-  document.querySelectorAll('[data-i18n]').forEach(el => {
-    const text = translations[lang]?.[el.dataset.i18n];
-    if (text !== undefined) el.textContent = text;
-  });
-
-  document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
-    const text = translations[lang]?.[el.dataset.i18nPlaceholder];
-    if (text !== undefined) el.placeholder = text;
-  });
-
-  document.title = META[lang].title;
-  const toggle = document.getElementById('langToggle');
-  if (toggle) toggle.textContent = META[lang].toggle;
-
-  localStorage.setItem('lang', lang);
-}
-
-function init() {
-  const yearEl = document.getElementById('year');
-  if (yearEl) yearEl.textContent = new Date().getFullYear();
-
-  const toggle = document.getElementById('langToggle');
-  if (toggle) {
-    toggle.addEventListener('click', () => {
-      setLang(currentLang === 'ru' ? 'en' : 'ru');
-    });
-  }
-
-  setLang(currentLang);
-}
-
-// Скрипт подключён в конце <body>, DOM уже готов.
-init();
