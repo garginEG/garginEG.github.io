@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ru">
+<html lang="ru" data-theme="light">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -18,13 +18,15 @@
         <a href="#commercial" data-i18n="nav.commercial">Коммерческие</a>
         <a href="#contact" data-i18n="nav.contact">Контакты</a>
       </nav>
-      <button class="lang-toggle" id="langToggle" aria-label="Switch language">EN</button>
+      <div class="header-controls">
+        <button class="lang-toggle" id="langToggle" type="button" aria-label="Switch language">EN</button>
+        <button class="icon-toggle" id="themeToggle" type="button" aria-label="Switch theme" title="Switch theme">☾</button>
+      </div>
     </div>
   </header>
 
   <main>
 
-    <!-- HERO -->
     <section class="hero container">
       <p class="eyebrow" data-i18n="hero.eyebrow">DATA / AI ENGINEER</p>
       <h1 data-i18n="hero.name">Егор Гаргин</h1>
@@ -38,7 +40,6 @@
       </div>
     </section>
 
-    <!-- ABOUT -->
     <section id="about" class="section container">
       <h2 data-i18n="about.title">О себе</h2>
       <div class="about-grid">
@@ -70,7 +71,6 @@
       </div>
     </section>
 
-    <!-- PET PROJECTS -->
     <section id="pet" class="section container">
       <h2 data-i18n="pet.title">Pet-проекты</h2>
       <p class="section-sub" data-i18n="pet.sub">
@@ -108,7 +108,6 @@
       </div>
     </section>
 
-    <!-- COMMERCIAL -->
     <section id="commercial" class="section container">
       <h2 data-i18n="commercial.title">Коммерческие работы</h2>
       <p class="section-sub" data-i18n="commercial.sub">
@@ -116,7 +115,6 @@
       </p>
       <div class="cards">
 
-        <!-- TODO: заменить на реальный кейс -->
         <article class="card">
           <div class="card-meta"><span class="tag">Vibe Coding</span></div>
           <h3>Кейс 1 — замените</h3>
@@ -126,7 +124,6 @@
           <a href="#" class="card-link">Демо →</a>
         </article>
 
-        <!-- TODO: заменить на реальный кейс -->
         <article class="card">
           <div class="card-meta"><span class="tag">Vibe Coding</span></div>
           <h3>Кейс 2 — замените</h3>
@@ -139,7 +136,6 @@
       </div>
     </section>
 
-    <!-- CONTACT -->
     <section id="contact" class="section container">
       <h2 data-i18n="contact.title">Контакты</h2>
       <ul class="contact-list">
