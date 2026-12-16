@@ -1,7 +1,30 @@
 import { translations, META } from './translations.js';
 
-let currentLang = localStorage.getItem('lang') || 'ru';
-if (!translations[currentLang]) currentLang = 'ru';
+// Безопасное чтение localStorage
+function getStorage(key) {
+  try {
+    return localStorage.getItem(key);
+  } catch (error) {
+    console.warn('Storage unavailable:', error);
+    return null;
+  }
+}
+
+// Безопасное сохранение localStorage
+function saveStorage(key, value) {
+  try {
+    localStorage.setItem(key, value);
+  } catch (error) {
+    console.warn('Cannot save settings:', error);
+  }
+}
+
+// Текущий язык
+let currentLang = getStorage('lang') || 'ru';
+
+if (!translations[currentLang]) {
+  currentLang = 'ru';
+}
 
 function setLang(lang) {
   currentLang = lang;
@@ -22,7 +45,7 @@ function setLang(lang) {
   const toggle = document.getElementById('langToggle');
   if (toggle) toggle.textContent = META[lang].toggle;
 
-  localStorage.setItem('lang', lang);
+  saveStorage('lang', lang);
 }
 
 function applyTheme(theme) {
@@ -36,7 +59,7 @@ function applyTheme(theme) {
     btn.title = label;
   }
 
-  localStorage.setItem('theme', theme);
+  saveStorage('theme', theme);
 }
 
 function toggleTheme() {
@@ -61,9 +84,18 @@ function init() {
   }
 
   // Если тема не сохранена — берём системную
-  const storedTheme = localStorage.getItem('theme');
-  const initialTheme = storedTheme || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
-  applyTheme(initialTheme);
+  const storedTheme = getStorage('theme');
+
+const prefersDark = window.matchMedia
+  ? window.matchMedia('(prefers-color-scheme: dark)').matches
+  : false;
+
+const initialTheme =
+  storedTheme === 'dark' || storedTheme === 'light'
+    ? storedTheme
+    : prefersDark ? 'dark' : 'light';
+
+applyTheme(initialTheme);
 
   setLang(currentLang);
 }
